@@ -11,5 +11,6 @@ Projects for the Object-Oriented Programming in C++ course.
 | [stackcopy](stackcopy/) | C++ stack with copy constructor and copy assignment operator |
 | [complex](complex/) | Complex number class with operator overloading |
 | [polynomial](polynomial/) | Polynomial class storing only non-zero coefficients, with operator overloading |
+| [matrix](matrix/) | Matrix class with reference counting and copy-on-write |
 
 Each project has its own README with build instructions.
