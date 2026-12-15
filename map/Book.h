@@ -15,7 +15,7 @@ public:
 		: author(author), category(category), pages(pages), status(status) {}
 };
 
-std::ostream& operator<<(std::ostream& out, const Book& b) {
+inline std::ostream& operator<<(std::ostream& out, const Book& b) {
 	return out << b.author << ", " << b.category << ", " << b.pages << " pages, "
 		<< (b.status == Book::Borrowed ? "borrowed" : "on the bookshelf");
 }
