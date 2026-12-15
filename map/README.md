@@ -17,13 +17,13 @@ and of library books (`Map<std::string, Book>`, the key is the title).
 
 To change an existing element use the pointer returned by `find`: `library.find("Lalka")->status = Book::Borrowed;`.
 
-## Everything in headers
+## Compiling each file separately
 
-`Map`, `Employee` and `Book` are all defined in headers, the only `.cpp` is `TestMap.cpp` with `main`.
+It works, and the makefile does exactly that: every `.cpp` is compiled to a `.o` and they are linked at the end.
 
-- The compiler generates `Map<ID, Employee>` only when it sees both the full template definition and the concrete types, so a template has to be in a header; with the definitions in a `Map.cpp` the linker would report `undefined reference`.
-- Constructors defined inside the class are implicitly `inline`. `operator<<` for `Employee` and `Book` is defined outside the class, so it is marked `inline`: without it, two `.cpp` files including the same header would each define it and the linker would report `multiple definition`.
-- Compiling each `.cpp` separately and linking at the end still works: every `.o` gets its own copy of the template and `inline` functions, and the linker keeps one.
+- The compiler generates `Map<ID, Employee>` only when it sees both the full template definition and the concrete types. That is why everything is in `Map.h`; with the definitions in a `Map.cpp` the linker would report `undefined reference`.
+- If several `.cpp` files use the same `Map<K, V>`, each `.o` gets its own copy of the functions, and the linker keeps one. This is allowed for templates.
+- `operator<<` for `Employee` and `Book` is not a template, so it is defined in a `.cpp`. Defined in the header without `inline` it would cause `multiple definition` as soon as two `.cpp` files included it.
 
 ## Build & run (WSL / Linux)
 
